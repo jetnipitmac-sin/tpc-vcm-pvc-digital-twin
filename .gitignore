@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+# full-size 4K stills stay local (~7 MB each); compressed previews are committed
+renders/*.png
+!renders/qr-live.png

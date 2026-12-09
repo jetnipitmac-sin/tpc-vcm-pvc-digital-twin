@@ -1,0 +1,30 @@
+{
+  "name": "prosim-v2",
+  "private": true,
+  "version": "2.0.0",
+  "description": "ProSim v2 — interactive 3D VCM/PVC complex with click-in cutaways and live flow physics",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5320",
+    "build": "vite build",
+    "preview": "vite preview --port 5321",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-thai": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@fontsource/manrope": "^5.2.0",
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "2.19.1",
+    "postprocessing": "6.37.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "0.170.0",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
