@@ -84,8 +84,15 @@ function Lights() {
 // still pivots around the unit because only the projection window moves.
 function ViewOffset() {
   const { camera, size } = useThree()
+  const controls = useThree((s) => s.controls)
   const cur = useRef({ x: 0, y: 0 })
   useFrame((_, dt) => {
+    // Adaptive near plane (2 % of the orbit distance). With a fixed 0.15 m near plane the
+    // overview camera (~280 m out) had ~3 cm of depth precision, so the board's drop shadow,
+    // roads, pads and markings (1–6 cm apart) z-fought and flickered whenever the view moved.
+    const dist = controls?.distance ?? camera.position.length()
+    const near = THREE.MathUtils.clamp(dist * 0.02, 0.12, 8)
+    if (Math.abs(camera.near - near) > near * 0.04) { camera.near = near; camera.updateProjectionMatrix() }
     const sel = useStore.getState().selected
     // stills have no UI panel, so a snapshot renders the unit centred (snap, no easing)
     const snap = registry.snapshotting
@@ -144,9 +151,9 @@ function BoardShadow() {
     return t
   }, [])
   return (
-    <mesh rotation-x={-Math.PI / 2} position={[3, -2.64, 4]} renderOrder={-1}>
+    <mesh rotation-x={-Math.PI / 2} position={[3, -2.71, 4]} renderOrder={-1}>
       <planeGeometry args={[178, 128]} />
-      <meshBasicMaterial map={tex} color="#2a241c" transparent opacity={0.42} depthWrite={false} toneMapped={false} />
+      <meshBasicMaterial map={tex} color="#2a241c" transparent opacity={0.42} depthWrite={false} toneMapped={false} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
     </mesh>
   )
 }
@@ -237,7 +244,7 @@ function CameraRig() {
     const tgt = f.target
     c.setLookAt(...pos, ...tgt, true)
   }, [selected, view, selected ? 0 : Math.round(aspect * 4)]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { camera.near = 0.15; camera.far = 1200; camera.updateProjectionMatrix() }, [camera])
+  useEffect(() => { camera.far = 1500; camera.updateProjectionMatrix() }, [camera])
   return (
     <CameraControls
       ref={ref}
@@ -298,7 +305,7 @@ export default function Scene() {
       <fog attach="fog" args={[PALETTE.bg, 260, 620]} />
       <Env />
       <Lights />
-      <mesh rotation-x={-Math.PI / 2} position={[0, -2.66, 0]}>
+      <mesh rotation-x={-Math.PI / 2} position={[0, -2.76, 0]}>
         <planeGeometry args={[2000, 2000]} />
         <meshStandardMaterial color={PALETTE.table} roughness={1} />
       </mesh>

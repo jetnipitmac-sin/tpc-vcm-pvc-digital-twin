@@ -243,8 +243,8 @@ export default function ReactorCutaway({ u, built }) {
       {Object.entries(parts).map(([k, g]) => <mesh key={k} geometry={g} material={mats[k]} />)}
       {params.baffles && Object.entries(baffles).map(([k, g]) => <mesh key={k} geometry={g} material={mats[k]} castShadow />)}
       <group ref={rotor}>
-        <mesh geometry={impeller} material={mats.grey} position={[0, z1, 0]} castShadow />
-        <mesh geometry={impeller} material={mats.grey} position={[0, z2, 0]} castShadow />
+        <mesh geometry={impeller} material={mats.grey} position={[0, z1, 0]} />
+        <mesh geometry={impeller} material={mats.grey} position={[0, z2, 0]} />
         <mesh position={[0, (z1 + yB + h + r / 2) / 2, 0]} material={mats.grey}>
           <cylinderGeometry args={[0.07, 0.07, yB + h + r / 2 - z1 + 0.2, 16]} />
         </mesh>
